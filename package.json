@@ -1,0 +1,50 @@
+{
+  "name": "multi-agent-workflow",
+  "version": "0.1.0",
+  "description": "Multi-agent workflow orchestration with a Convex backend and React/Vite frontends",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "tauri-project",
+    "tooling"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/james-wright-rostro/multi-agent-workflow.git"
+  },
+  "author": "James Wright",
+  "license": "MIT",
+  "scripts": {
+    "test": "bun test ./convex",
+    "test:e2e": "bun run --cwd frontend test:e2e",
+    "build": "bun run build:tooling && bun run build:frontend",
+    "build:frontend": "bun run --cwd frontend build",
+    "build:tauri": "bun run --cwd tauri-project build",
+    "build:tooling": "bun run --cwd tooling build",
+    "dev": "node scripts/dev.mjs",
+    "dev:convex": "npx convex dev",
+    "dev:frontend": "bun run --cwd frontend dev -- --host 127.0.0.1 --port 5173",
+    "dev:tauri": "bun run --cwd tauri-project tauri:dev",
+    "dev:tooling": "bun run --cwd tooling dev",
+    "typecheck": "bun run --cwd tooling typecheck && cd frontend && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@local/tooling": "workspace:*",
+    "ai": "^6.0.161",
+    "convex": "^1.35.1",
+    "openai": "^6.34.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.1.12"
+  }
+}

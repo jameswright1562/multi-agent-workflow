@@ -1,0 +1,33 @@
+{
+  "name": "@local/tooling",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./tools": "./dist/tools/index.js",
+    "./default-tools": "./dist/default-tools.js",
+    "./read": "./dist/tools/read.js",
+    "./glob": "./dist/tools/glob.js",
+    "./grep": "./dist/tools/grep.js",
+    "./edit": "./dist/tools/edit.js",
+    "./write": "./dist/tools/write.js",
+    "./bash": "./dist/tools/bash.js",
+    "./powershell": "./dist/tools/powershell.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  },
+  "peerDependencies": {
+    "typescript": "^5",
+    "zod": "^3.25.76 || ^4.1.12"
+  }
+}

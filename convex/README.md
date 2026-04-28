@@ -1,0 +1,1 @@
+The full Convex dashboard UI is running at http://127.0.0.1:6790/?d=anonymous-multi-agent-workflow. It has Health, Data, Functions, Files, Schedules, Logs, History, and Settings — all connected to your local backend.
