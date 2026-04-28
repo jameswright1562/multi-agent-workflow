@@ -1,40 +1,45 @@
 # multi-agent-workflow
 
-Multi-agent workflow orchestration with a Convex backend and a React/Vite frontend.
+![CI](https://github.com/jameswright1562/multi-agent-workflow/actions/workflows/ci.yml/badge.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+Multi-agent workflow orchestration with a Convex backend and React/Vite frontends (web + Tauri desktop).
+
+## Quick Start
+
+```bash
+# Install dependencies
+bun install
+
+# Start Convex + Vite dev server
+bun run dev
+```
+
+## Tech Stack
+
+- **Backend**: [Convex](https://convex.dev) — serverless TypeScript functions, real-time database
+- **Web Frontend**: React 19 + Vite 8 + TypeScript
+- **Desktop App**: Tauri v2 (Rust + WebView)
+- **Shared UI**: `shared-components/` consumed by both frontends
+- **Package Manager**: [Bun](https://bun.sh) with workspaces
+- **Testing**: Bun test (backend) + Playwright (e2e)
 
 ## Shared React UI
 
-The web frontend (`frontend/`) and Tauri frontend (`tauri-project/`) now share the
-same top-level React portal shell from:
-
-- `shared-components/portal/OperationsPortalApp.tsx`
-- `shared-components/portal/operationsPortal.css`
-- `shared-components/portal/portalBase.css`
-
+The web frontend (`frontend/`) and Tauri frontend (`tauri-project/`) share the
+same top-level React portal shell from `shared-components/portal/`.
 Each app keeps a tiny wrapper `src/App.tsx` and can toggle behavior through props.
 The web frontend enables provider edit/delete controls with
 `enableProviderManagement`, while the Tauri wrapper uses the default read/create-only
 provider controls.
 
-## Install
-
-```bash
-bun install
-```
-
 ## Run Locally
-
-Run Convex and the frontend from one terminal:
 
 ```bash
 bun run dev
 ```
 
-The dev runner starts:
-
-- Convex at `http://127.0.0.1:3210`
-- Vite at `http://127.0.0.1:5173`
-
+The dev runner starts Convex at `http://127.0.0.1:3210` and Vite at `http://127.0.0.1:5173`.
 Press `Ctrl+C` once to stop both processes.
 
 The Providers screen includes a `Codex` preset that pre-fills an OpenAI-compatible
@@ -89,7 +94,14 @@ bun run dev:frontend
 
 ```bash
 bun run test
-bun run build:frontend
-bun run build:tooling
+bun run build
 bun run test:e2e
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and guidelines.
+
+## License
+
+[MIT](LICENSE)
